@@ -1,0 +1,217 @@
+@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap");
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: "Poppins", sans-serif;
+}
+
+body {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+}
+
+/* Container Utama */
+.container {
+  background: white;
+  width: 100%;
+  max-width: 500px; /* Lebar maksimal segini biar enak dilihat */
+  min-height: 600px;
+  border-radius: 20px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  position: relative;
+}
+
+/* Header & Project Controls */
+header {
+  background-color: #f8f9fa;
+  padding: 20px;
+  border-bottom: 1px solid #eee;
+}
+
+header h1 {
+  font-size: 1.5rem;
+  color: #333;
+  margin-bottom: 10px;
+}
+
+.project-controls {
+  display: flex;
+  gap: 10px;
+}
+
+#project-select {
+  flex: 1;
+  padding: 8px;
+  border-radius: 8px;
+  border: 1px solid #ddd;
+  font-size: 1rem;
+}
+
+#new-project-btn {
+  width: 40px;
+  background: #667eea;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 1.2rem;
+  cursor: pointer;
+}
+
+/* Todo List */
+.todo-container {
+  flex: 1;
+  padding: 20px;
+  overflow-y: auto;
+}
+#todo-list {
+  list-style: none;
+}
+
+.todo-item {
+  display: flex;
+  align-items: center;
+  background: #fff;
+  border-bottom: 1px solid #f0f0f0;
+  padding: 12px 0;
+  gap: 15px;
+  transition: all 0.2s;
+}
+
+/* Priority Colors (Border kiri) */
+.priority-high {
+  border-left: 4px solid #ff4d4d;
+  padding-left: 10px;
+}
+.priority-medium {
+  border-left: 4px solid #ff9f43;
+  padding-left: 10px;
+}
+.priority-low {
+  border-left: 4px solid #1dd1a1;
+  padding-left: 10px;
+}
+
+.check-circle {
+  width: 20px;
+  height: 20px;
+  border: 2px solid #ddd;
+  border-radius: 50%;
+  cursor: pointer;
+}
+.completed .check-circle {
+  background: #1dd1a1;
+  border-color: #1dd1a1;
+}
+.completed .todo-text {
+  text-decoration: line-through;
+  color: #aaa;
+}
+
+.todo-text {
+  flex: 1;
+}
+.todo-title {
+  font-weight: 500;
+  font-size: 1rem;
+}
+.todo-date {
+  font-size: 0.75rem;
+  color: #888;
+}
+
+.delete-btn {
+  background: none;
+  border: none;
+  color: #ff4d4d;
+  font-size: 1.2rem;
+  cursor: pointer;
+  opacity: 0.5;
+}
+.delete-btn:hover {
+  opacity: 1;
+}
+
+/* Floating Add Button */
+.fab {
+  position: absolute;
+  bottom: 25px;
+  right: 25px;
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background: #764ba2;
+  color: white;
+  font-size: 2rem;
+  border: none;
+  box-shadow: 0 5px 15px rgba(118, 75, 162, 0.4);
+  cursor: pointer;
+  transition: transform 0.2s;
+}
+.fab:hover {
+  transform: scale(1.1);
+}
+
+/* Modal */
+.modal-wrapper {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 100;
+}
+.hidden {
+  display: none;
+}
+
+.modal {
+  background: white;
+  padding: 25px;
+  border-radius: 15px;
+  width: 90%;
+  max-width: 400px;
+}
+.modal h2 {
+  margin-bottom: 20px;
+}
+.modal input,
+.modal textarea,
+.modal select {
+  width: 100%;
+  padding: 10px;
+  margin-bottom: 15px;
+  border: 1px solid #ddd;
+  border-radius: 5px;
+}
+.modal .row {
+  display: flex;
+  gap: 10px;
+}
+.modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+}
+.modal-actions button {
+  padding: 10px 20px;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+}
+#save-btn {
+  background: #764ba2;
+  color: white;
+}
+#cancel-btn {
+  background: #eee;
+}
